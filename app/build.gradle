@@ -1,0 +1,19 @@
+plugins {
+    id "java"
+    id "application"
+    id "org.openjfx.javafxplugin" version "0.1.0"
+    id "pmd"
+}
+
+application {
+    mainClass = "edu.curtin.saed.assignment1.App"
+}
+
+javafx {
+    version = "21.0.2"
+    modules = ["javafx.controls"]
+}
+
+dependencies {
+    implementation project(":comms")
+}

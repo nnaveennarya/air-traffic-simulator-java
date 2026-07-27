@@ -1,0 +1,32 @@
+digraph ThreadingArchitecture {
+  graph [rankdir=LR, bgcolor="white", pad=0.2, nodesep=0.45, ranksep=0.7];
+  node [shape=box, style="rounded", fontname="Arial", fontsize=11];
+  edge [fontname="Arial", fontsize=10];
+
+  generators [label="Flight Request\nGenerator Threads"];
+  readers [label="Request Reader\nThreads"];
+  queue [label="LinkedBlockingQueue<FlightRequest>", shape=cylinder];
+  dispatcher [label="Dispatcher Loop"];
+  available [label="Per-Airport\nAvailable Aircraft", shape=cylinder];
+  backlog [label="Per-Airport\nRequest Backlogs", shape=cylinder];
+  pool [label="ExecutorService\nWorker Pool"];
+  flight [label="Flight Movement Tasks"];
+  service [label="Aircraft Servicing Tasks"];
+  ui [label="JavaFX Application Thread"];
+  stats [label="Live Map, Event Log\nand Statistics"];
+
+  generators -> readers [label="destination IDs"];
+  readers -> queue [label="put()"];
+  queue -> dispatcher [label="poll()"];
+  dispatcher -> available [label="allocate"];
+  dispatcher -> backlog [label="store if unavailable"];
+  dispatcher -> pool [label="submit flight"];
+  pool -> flight;
+  pool -> service;
+  flight -> service [label="after landing"];
+  service -> available [label="return aircraft"];
+  service -> backlog [label="drain next request"];
+  flight -> ui [label="Platform.runLater"];
+  service -> ui [label="status updates"];
+  ui -> stats;
+}

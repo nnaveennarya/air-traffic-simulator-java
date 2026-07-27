@@ -1,0 +1,3 @@
+rootProject.name = "air-traffic-simulator-java"
+
+include(":app", ":comms")

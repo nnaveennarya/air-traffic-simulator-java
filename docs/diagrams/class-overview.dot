@@ -1,0 +1,28 @@
+digraph ClassOverview {
+  graph [rankdir=TB, bgcolor="white", pad=0.2, nodesep=0.4, ranksep=0.65];
+  node [shape=record, style="rounded", fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9];
+
+  App [label="{App|JavaFX lifecycle and controls}"];
+  Controller [label="{SimulationController|dispatching\\lmovement\\lservicing\\lstatistics\\l}"];
+  Airport [label="{Airport|id\\lx\\ly\\l}"];
+  Plane [label="{Plane|id\\lposition\\lstate\\lcurrent airport\\l}"];
+  State [label="{PlaneState|ON_GROUND\\lIN_FLIGHT\\lIN_SERVICE\\l}"];
+  Request [label="{FlightRequest|origin\\ldestination\\l}"];
+  Grid [label="{GridArea|map rendering}"];
+  Icon [label="{GridAreaIcon|position\\lrotation\\lcaption\\lvisibility\\l}"];
+  Requests [label="{StandardFlightRequests|destination stream}"];
+  Service [label="{StandardPlaneServicing|service plane}"];
+
+  App -> Controller [label="creates"];
+  App -> Grid [label="displays"];
+  Controller -> Airport [label="manages"];
+  Controller -> Plane [label="manages"];
+  Controller -> Request [label="consumes"];
+  Controller -> Grid [label="updates"];
+  Plane -> State;
+  Plane -> Icon;
+  Grid -> Icon [label="renders"];
+  Controller -> Requests [label="reads"];
+  Controller -> Service [label="invokes"];
+}

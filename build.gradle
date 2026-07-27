@@ -1,0 +1,31 @@
+plugins {
+    id "base"
+}
+
+subprojects {
+    repositories {
+        mavenCentral()
+    }
+
+    plugins.withType(JavaPlugin) {
+        java {
+            toolchain {
+                languageVersion = JavaLanguageVersion.of(21)
+            }
+        }
+
+        tasks.withType(JavaCompile).configureEach {
+            options.encoding = "UTF-8"
+            options.compilerArgs.addAll(["-Xlint:all,-serial"])
+        }
+    }
+
+    plugins.withId("pmd") {
+        pmd {
+            toolVersion = "6.55.0"
+            consoleOutput = true
+            ruleSets = []
+            ruleSetFiles = files("$rootDir/saed-pmd-rules.xml")
+        }
+    }
+}

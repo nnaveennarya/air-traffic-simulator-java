@@ -1,0 +1,27 @@
+# Gradle
+.gradle/
+**/build/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+out/
+
+# Java
+*.class
+*.jar
+*.hprof
+
+# Runtime output
+*.log
+logs/
+hs_err_pid*
+replay_pid*
+
+# Operating system files
+.DS_Store
+Thumbs.db

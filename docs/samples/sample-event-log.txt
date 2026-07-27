@@ -1,0 +1,7 @@
+World created: 10 airports; 100 planes.
+Departure: P12 A1 -> A7
+Departure: P43 A4 -> A2
+Landing:  P12 at A7
+Departure: P74 A7 -> A3
+Landing:  P43 at A2
+Simulation ended.
